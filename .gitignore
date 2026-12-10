@@ -1,0 +1,15 @@
+/node_modules/
+/dist/
+/coverage/
+/.herenow/
+/.tursu-sicherung/
+/.vor-*-sicherung/
+/*.zip
+.env
+.env.*
+*.local
+*.key
+*.pem
+*.log
+.DS_Store
+Thumbs.db
