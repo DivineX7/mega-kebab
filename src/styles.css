@@ -19,7 +19,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 3px solid #29705b; outline-offset: 3px; }
 button:disabled { cursor: default; opacity: .63; }
 h1, h2, p { margin: 0; }
-#app { min-height: 100dvh; padding: 18px; background: radial-gradient(ellipse at 68% 0, #fff1d2, transparent 52%), #e7e0d1; }
+#app {
+  height: 100dvh; overflow-y: auto; scroll-padding-bottom: 120px; padding: 18px;
+  background: radial-gradient(ellipse at 68% 0, #fff1d2, transparent 52%), #e7e0d1;
+}
 #app[data-shift="2"] { background: radial-gradient(ellipse at 70% 0, #685340, transparent 70%), #332820; }
 
 .shop {
@@ -203,7 +206,11 @@ h1, h2, p { margin: 0; }
 .item-art--kebabWater { --art-x: 0%; --art-y: 100%; }
 .item-art--doner { --art-x: 66.6667%; --art-y: 100%; }
 
-.service-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 18px; border-top: 1px solid var(--line); background: #f5eedb; }
+.service-panel {
+  position: sticky; z-index: 3; bottom: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+  padding: 10px 18px; border-top: 1px solid var(--line); background: #f5eedb;
+}
 .service-name { font-size: .98rem; font-weight: 750; color: #243f34; }
 .receipt-items { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: .79rem; color: #4d5f52; }
 .receipt-items span { overflow-wrap: anywhere; }
@@ -243,9 +250,26 @@ h1, h2, p { margin: 0; }
 @media (max-width: 900px) {
   .worktop { grid-template-columns: minmax(160px,.8fr) minmax(0,1.7fr); }
 }
+@media (min-width: 621px) and (max-height: 950px) {
+  #app { padding-block: 10px; }
+  .masthead { padding-block: 9px; }
+  .shift-bar { padding-block: 8px; }
+  .counter-stage { min-height: clamp(182px, calc(100dvh - 510px), 395px); padding: 46px 18px 12px; }
+  .counter-stage::before { background-position: center 54%; }
+  .rhythm-indicator { top: 8px; }
+  .empty-counter, .shop-open { bottom: 12px; }
+  .guest-card { padding: 7px 10px; gap: 4px; }
+  .worktop { gap: 12px; padding-block: 8px; }
+  .worktop > div { padding: 6px; }
+  .service-panel { padding-block: 7px; }
+}
+@media (min-width: 1080px) and (max-height: 950px) {
+  .ingredients-panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .choice-group--vegetables { grid-column: 1; }
+  .choice-group--drink { grid-column: 2; grid-row: 2; }
+}
 @media (max-width: 620px) {
-  html { scroll-padding-bottom: 155px; }
-  #app { padding: 7px; }
+  #app { padding: 7px; scroll-padding-bottom: 155px; }
   .shop { border-radius: 14px; }
   .masthead { grid-template-columns: minmax(0, 1fr) auto; padding: 9px 10px 8px; gap: 7px; }
   .brand { gap: 7px; }
@@ -281,7 +305,7 @@ h1, h2, p { margin: 0; }
   .choice { min-height: 56px; min-width: 59px; }
   .choice .item-art { width: 34px; height: 34px; }
   .choice .item-art--none { width: 24px; height: 24px; margin: 5px; }
-  .service-panel { position: sticky; z-index: 3; bottom: 0; grid-template-columns: minmax(0, 1fr) minmax(105px, 29%); gap: 3px 6px; padding: 7px 8px max(7px, env(safe-area-inset-bottom)); }
+  .service-panel { grid-template-columns: minmax(0, 1fr) minmax(105px, 29%); gap: 3px 6px; padding: 7px 8px max(7px, env(safe-area-inset-bottom)); }
   .service-name { font-size: .85rem; }
   .receipt-items { font-size: .73rem; }
   .serve-button { padding: 4px 5px; min-height: 44px; font-size: .8rem; line-height: 1.15; }
